@@ -35,7 +35,7 @@ public class MagicMirrorMaker {
                 ScalarField phi = PoissonSolver.solvePoisson(loss, 1.125, PoissonBoundaryConditions.NEUMANN, PoissonMethod.GAUSS_SEIDEL, 1e-10, 150000);
                 phi.exportToCSV(createCSVFileName("poissonSolution", iterations));
 
-                VectorField velField = GradientCalculator.getGradient(phi);  // = gradient(phi)
+                VectorField velField = DivGradCalculator.getGradient(phi);  // = gradient(phi)
 
                 velField.exportToCSV(createCSVFileName("velField", iterations));
 
