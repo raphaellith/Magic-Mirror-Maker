@@ -206,4 +206,25 @@ public class Lens extends VectorField {
 
         return OptionalDouble.of(Math.min(root1, root2));
     }
+
+    public VectorField getSurfaceNormals(double refractiveIndexOfAir, double refractiveIndexOfLens, ScalarField screenDistance) {
+        VectorField result = new VectorField(width, height);
+
+        double refractiveIndexDiff = refractiveIndexOfAir - refractiveIndexOfLens;
+
+        for (int j = 0; j < height; j++) {
+            for (int i = 0; i < width; i++) {
+                Vector2D cellVertex = getElement(i, j);
+
+                double screenDistHere = screenDistance.getElement(i, j);
+
+                Vector2D surfaceNormal = new Vector2D(i - cellVertex.getX(), j - cellVertex.getY())
+                        .getMapped(m -> Math.tan(Math.atan(m / screenDistHere) / refractiveIndexDiff));
+
+                result.setElement(i, j, surfaceNormal);
+            }
+        }
+
+        return result;
+    }
 }

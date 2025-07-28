@@ -83,15 +83,6 @@ public class Matrix<T> {
         matrix[y][x] = val;
     }
 
-    public T[] getNthRow(int y) {
-        return matrix[y];
-    }
-
-    @SuppressWarnings("unchecked")
-    public T[] getNthColumn(int x) {
-        return (T[]) Arrays.stream(matrix).map(row -> row[x]).toArray();
-    }
-
     public List<T> getNeighboursOfElementAt(int x, int y) {
         return Stream.of(
                 new Pair<>(x + 1, y),

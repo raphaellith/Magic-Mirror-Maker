@@ -1,16 +1,33 @@
 import java.awt.image.BufferedImage;
 
 public class MagicMirrorMaker {
+    private static final double refractiveIndexOfAir = 1;
+    private static final double refractiveIndexOfLens = 1.2;
+    private static final double imageDistanceToLensWidthRatio = 10;
+
+    /*
+    TESTS FOR DIFFERENT OVERCORRECTION VALUES
+
+    Value       Max diff after 10000 updates
+    1.0         4.00 E-7
+    1.0625      3.27 E-7
+    1.125       2.98 E-7
+    1.1875      3.20 E-7
+    1.25        3.36 E-7
+    1.5         3.54 E-7
+    1.75        5.5 E-7
+    1.9         1.48 E-6
+    1.94        2.52 E-6
+     */
+    private static final double poissonOvercorrectionFactor = 1.125;
+    private static final double poissonStabilisationThreshold = 1e-10;
+    private static final int poissonMaxUpdates = 150000;
+
     public static void main(String[] args) {
         long startTime = System.nanoTime();
 
         try {
-            BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
-            image = ImageHandler.scaleBy(image, 0.25);
-
-            ScalarField targetBrightnesses = new ScalarField(image, 162, 15, 256, 256);
-
-            getMorphedLens(targetBrightnesses, 5);
+            run();
         } catch (Exception e) {
             throw new RuntimeException(e);
         } finally {
@@ -18,6 +35,16 @@ public class MagicMirrorMaker {
             long runtime = (endTime - startTime) / 1000000000;  // in seconds
             System.out.println("FINAL RUNTIME: " + runtime + " secs");
         }
+    }
+
+    public static void run() throws Exception {
+        BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
+        image = ImageHandler.scaleBy(image, 0.25);
+
+        ScalarField targetBrightnesses = new ScalarField(image, 162, 15, 256, 256);
+        Lens lens = getMorphedLens(targetBrightnesses, 5);
+
+        computeHeightMapOfLens(lens, 3);
     }
 
     public static String createCSVFileName(String identifier, int iterations) {
@@ -31,28 +58,13 @@ public class MagicMirrorMaker {
             ScalarField loss = lens.getLoss(targetBrightnesses);
             loss.exportToCSV(createCSVFileName("loss", i));
 
-            /*
-            TESTS FOR DIFFERENT OVERCORRECTION VALUES
-
-            Value       Max diff after 10000 updates
-            1.0         4.00 E-7
-            1.0625      3.27 E-7
-            1.125       2.98 E-7
-            1.1875      3.20 E-7
-            1.25        3.36 E-7
-            1.5         3.54 E-7
-            1.75        5.5 E-7
-            1.9         1.48 E-6
-            1.94        2.52 E-6
-             */
-
             ScalarField phi = PoissonSolver.solvePoisson(
                     loss,
-                    1.125,
+                    poissonOvercorrectionFactor,
                     PoissonBoundaryConditions.NEUMANN,
                     PoissonMethod.GAUSS_SEIDEL,
-                    1e-10,
-                    150000
+                    poissonStabilisationThreshold,
+                    poissonMaxUpdates
             );
             phi.exportToCSV(createCSVFileName("poissonSolution", i));
 
@@ -65,5 +77,36 @@ public class MagicMirrorMaker {
         }
 
         return lens;
+    }
+
+    public static ScalarField computeHeightMapOfLens(Lens lens, int numOfIterations) throws Exception {
+        double imageDistance = lens.width * imageDistanceToLensWidthRatio;
+
+        ScalarField matrixFilledWithImageDistance = ScalarField.filledWith(lens.width, lens.height, imageDistance);
+
+        ScalarField screenDistance;
+
+        ScalarField heightmap = ScalarField.filledWith(lens.width, lens.height, 0d);
+
+        for (int i = 0; i < numOfIterations; i++) {
+            screenDistance = matrixFilledWithImageDistance.minus(heightmap);
+
+            VectorField surfaceNormals = lens.getSurfaceNormals(refractiveIndexOfAir, refractiveIndexOfLens, screenDistance);
+
+            ScalarField divOfSurfaceNormals = DivGradCalculator.getDivergence(surfaceNormals);
+
+            heightmap = PoissonSolver.solvePoisson(
+                divOfSurfaceNormals,
+                poissonOvercorrectionFactor,
+                PoissonBoundaryConditions.NEUMANN,
+                PoissonMethod.GAUSS_SEIDEL,
+                poissonStabilisationThreshold,
+                poissonMaxUpdates
+            );
+
+            heightmap.exportToCSV(createCSVFileName("heightmap", i));
+        }
+
+        return heightmap;
     }
 }

@@ -1,3 +1,5 @@
+import java.util.function.Function;
+
 public class Vector2D {
     private double x;
     private double y;
@@ -50,5 +52,9 @@ public class Vector2D {
 
     public double length() {
         return Math.sqrt(x * x + y * y);
+    }
+
+    public Vector2D getMapped(Function<Double, Double> func) {
+        return new Vector2D(func.apply(getX()), func.apply(getY()));
     }
 }

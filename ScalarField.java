@@ -77,6 +77,16 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
         return matrix;
     }
 
+    public static ScalarField filledWith(int width, int height, double val) {
+        ScalarField result = new ScalarField(width, height);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                result.setElement(x, y, val);
+            }
+        }
+        return result;
+    }
+
     public DoubleStream asDoubleStream() {
         return asStream().mapToDouble(Double::doubleValue);
     }
@@ -117,5 +127,23 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
         }
 
         return result.toString();
+    }
+
+    @SuppressWarnings("unchecked")
+    public Double[] getNthRow(int y) {
+        Double[] row = new Double[width];
+        for (int x = 0; x < width; x++) {
+            row[x] = getElement(x, y);
+        }
+        return row;
+    }
+
+    @SuppressWarnings("unchecked")
+    public Double[] getNthColumn(int x) {
+        Double[] col = new Double[height];
+        for (int y = 0; y < height; y++) {
+            col[y] = getElement(x, y);
+        }
+        return col;
     }
 }
