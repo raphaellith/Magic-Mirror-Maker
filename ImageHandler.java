@@ -22,20 +22,23 @@ public class ImageHandler {
     public static BufferedImage toGreyscale(BufferedImage image) {
         for (int x = 0; x < image.getWidth(); x++) {
             for (int y = 0; y < image.getHeight(); y++) {
-                int color = image.getRGB(x, y);
+                int rgb = image.getRGB(x, y);
 
-//                int first = (color >> 24) & 0xff;
-                int r = (color >> 16) & 0xff;
-                int g = (color >> 8) & 0xff;
-                int b = color & 0xff;
+                int greyscaleValue = toGreyscaleValue(rgb);
+                Color greyscaleColor = new Color(greyscaleValue, greyscaleValue, greyscaleValue);
 
-                int greyscale = (r + g + b) / 3;
-                Color c = new Color(greyscale, greyscale, greyscale);
-
-                image.setRGB(x, y, c.getRGB());
+                image.setRGB(x, y, greyscaleColor.getRGB());
             }
         }
         return image;
+    }
+
+    public static int toGreyscaleValue(int rgb) {
+        int r = (rgb >> 16) & 0xff;
+        int g = (rgb >> 8) & 0xff;
+        int b = rgb & 0xff;
+
+        return (r + g + b) / 3;
     }
 
     public static BufferedImage scaleBy(BufferedImage image, double scale) {

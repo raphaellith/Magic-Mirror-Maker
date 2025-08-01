@@ -3,7 +3,7 @@ import java.awt.image.BufferedImage;
 public class MagicMirrorMaker {
     private static final double refractiveIndexOfAir = 1;
     private static final double refractiveIndexOfLens = 1.2;
-    private static final double imageDistanceToLensWidthRatio = 2.5;
+    private static final double imageDistanceToLensWidthRatio = 4;
 
     /*
     TESTS FOR DIFFERENT OVERCORRECTION VALUES
@@ -19,6 +19,7 @@ public class MagicMirrorMaker {
     1.9         1.48 E-6
     1.94        2.52 E-6
      */
+
     private static final double poissonOvercorrectionFactor = 1.125;
     private static final double poissonStabilisationThreshold = 1e-10;
     private static final int poissonMaxUpdates = 150000;
@@ -38,19 +39,19 @@ public class MagicMirrorMaker {
     }
 
     public static void run() throws Exception {
-//        BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
-//        image = ImageHandler.scaleBy(image, 0.25);
+        BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
 
-//        ScalarField targetBrightnesses = new ScalarField(image, 162, 15, 256, 256);
-//        Lens lens = getMorphedLens(targetBrightnesses, 5);
+        image = ImageHandler.cropImage(image, 648, 60, 1024, 1024);
+        ImageHandler.saveImage(image, "Files/cropped.png");
 
-        Lens lens = new Lens("Files/march.csv");
-        ScalarField heightmap = new ScalarField("Files/heightmap2.csv");
+        ScalarField targetBrightnesses = new ScalarField(image);
 
-//        ScalarField heightmap = computeHeightMapOfLens(lens, 3);
-//
-        lens.exportToOBJ("Files/test.obj", heightmap);
-//        System.out.println(lens);
+        Lens lens = getMorphedLens(targetBrightnesses, 5);
+
+        ScalarField heightmap = computeHeightMapOfLens(lens, 3);
+
+        lens.exportToOBJ("Files/lens.obj", heightmap);
+        System.out.println(lens);
     }
 
     public static String createCSVFileName(String identifier, int iterations) {

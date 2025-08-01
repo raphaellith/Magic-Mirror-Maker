@@ -27,24 +27,14 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
         }
     }
 
-    public ScalarField(BufferedImage img, int cropLeft, int cropTop, int cropWidth, int cropHeight) {  // Image file
-        super(cropWidth, cropHeight);
-
-        img = ImageHandler.cropImage(img, cropLeft, cropTop, cropWidth, cropHeight);
-//        img = ImageHandler.toGreyscale(img);
+    public ScalarField(BufferedImage img) {  // Image file
+        super(img.getWidth(), img.getHeight());
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 int color = img.getRGB(x, y);
 
-//                int first = (color >> 24) & 0xff;
-                int r = (color >> 16) & 0xff;
-                int g = (color >> 8) & 0xff;
-                int b = color & 0xff;
-
-                double grayscaleValue = (r + g + b) / 3.0;
-
-                setElement(x, y, grayscaleValue);
+                setElement(x, y, (double) ImageHandler.toGreyscaleValue(color));
             }
         }
     }
