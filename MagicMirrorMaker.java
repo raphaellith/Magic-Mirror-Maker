@@ -3,7 +3,7 @@ import java.awt.image.BufferedImage;
 public class MagicMirrorMaker {
     private static final double refractiveIndexOfAir = 1;
     private static final double refractiveIndexOfLens = 1.2;
-    private static final double imageDistanceToLensWidthRatio = 10;
+    private static final double imageDistanceToLensWidthRatio = 2.5;
 
     /*
     TESTS FOR DIFFERENT OVERCORRECTION VALUES
@@ -38,13 +38,19 @@ public class MagicMirrorMaker {
     }
 
     public static void run() throws Exception {
-        BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
-        image = ImageHandler.scaleBy(image, 0.25);
+//        BufferedImage image = ImageHandler.loadImage("Files/UncroppedImage.jpg");
+//        image = ImageHandler.scaleBy(image, 0.25);
 
-        ScalarField targetBrightnesses = new ScalarField(image, 162, 15, 256, 256);
-        Lens lens = getMorphedLens(targetBrightnesses, 5);
+//        ScalarField targetBrightnesses = new ScalarField(image, 162, 15, 256, 256);
+//        Lens lens = getMorphedLens(targetBrightnesses, 5);
 
-        computeHeightMapOfLens(lens, 3);
+        Lens lens = new Lens("Files/march.csv");
+        ScalarField heightmap = new ScalarField("Files/heightmap2.csv");
+
+//        ScalarField heightmap = computeHeightMapOfLens(lens, 3);
+//
+        lens.exportToOBJ("Files/test.obj", heightmap);
+//        System.out.println(lens);
     }
 
     public static String createCSVFileName(String identifier, int iterations) {

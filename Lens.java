@@ -227,4 +227,40 @@ public class Lens extends VectorField {
 
         return result;
     }
+
+    public void exportToOBJ(String filename, ScalarField heightmap) {
+        ObjectFileBuilder builder = new ObjectFileBuilder();
+
+        builder.addCommentLine("Vertices");
+        builder.addNewLine();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                Vector2D lensVector = getElement(x, y);
+
+                builder.addVertex(
+                        lensVector.getX(),
+                        -lensVector.getY(),  // Negated as y-axis points up in Fusion
+                        heightmap.getElement(x, y)
+                );
+            }
+        }
+
+        builder.addNewLines(2);
+
+        builder.addCommentLine("Faces");
+        builder.addNewLine();
+
+        ArrayList<Pair<Integer, Integer>[]> triangleCoordGroups = getAllTriangleCoordGroups();
+
+        for (Pair<Integer, Integer>[] triangleCoordGroup : triangleCoordGroups) {
+            int[] vertexIndices = Arrays.stream(triangleCoordGroup)
+                            .mapToInt(pair -> pair.second() * width + pair.first() + 1)
+                            .toArray();
+
+            builder.addFace(vertexIndices);
+        }
+
+        builder.export(filename);
+    }
 }
