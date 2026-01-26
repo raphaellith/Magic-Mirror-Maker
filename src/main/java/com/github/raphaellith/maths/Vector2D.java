@@ -6,6 +6,7 @@ import java.util.function.Function;
  * A class representing a 2D vector with various vector operations.
  */
 public class Vector2D {
+  // TODO: Make this class immutable (final attributes)
   private double x;
   private double y;
 
@@ -55,9 +56,9 @@ public class Vector2D {
     return new Vector2D(-x, -y);
   }
 
-  public double length() {
-    return Math.sqrt(x * x + y * y);
-  }
+//  public double length() {
+//    return Math.sqrt(x * x + y * y);
+//  }
 
   public Vector2D getMapped(Function<Double, Double> func) {
     return new Vector2D(func.apply(getX()), func.apply(getY()));
