@@ -47,6 +47,14 @@ public class Matrix<T> {
         return result.toString();
     }
 
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
     /**
      * Check if the given indices are valid for this matrix.
      *

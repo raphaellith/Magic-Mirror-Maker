@@ -67,7 +67,7 @@ public class MagicMirrorMaker {
     }
 
     public static Lens getMorphedLens(ScalarField targetBrightnesses, int numOfIterations) throws Exception {
-        Lens lens = new Lens(targetBrightnesses.width, targetBrightnesses.height);
+        Lens lens = new Lens(targetBrightnesses.getWidth(), targetBrightnesses.getHeight());
 
         for (int i = 0; i < numOfIterations; i++) {
             ScalarField loss = lens.getLoss(targetBrightnesses);
@@ -95,13 +95,13 @@ public class MagicMirrorMaker {
     }
 
     public static ScalarField computeHeightMapOfLens(Lens lens, int numOfIterations) throws Exception {
-        double imageDistance = lens.width * imageDistanceToLensWidthRatio;
+        double imageDistance = lens.getWidth() * imageDistanceToLensWidthRatio;
 
-        ScalarField matrixFilledWithImageDistance = ScalarField.filledWith(lens.width, lens.height, imageDistance);
+        ScalarField matrixFilledWithImageDistance = ScalarField.filledWith(lens.getWidth(), lens.getHeight(), imageDistance);
 
         ScalarField screenDistance;
 
-        ScalarField heightmap = ScalarField.filledWith(lens.width, lens.height, 0d);
+        ScalarField heightmap = ScalarField.filledWith(lens.getWidth(), lens.getHeight(), 0d);
 
         for (int i = 0; i < numOfIterations; i++) {
             screenDistance = matrixFilledWithImageDistance.minus(heightmap);
