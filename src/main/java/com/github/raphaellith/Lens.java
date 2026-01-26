@@ -30,6 +30,10 @@ public class Lens extends VectorField {
         this(new VectorField(csvFileName));
     }
 
+    /**
+     * Calculates the area of each lens cell and returns it as a scalar field.
+     * @return A ScalarField representing the area of each lens cell.
+     */
     public ScalarField getCellAreas() {
         // Returns a scalar field representing the area of each lens cell
 
@@ -54,10 +58,20 @@ public class Lens extends VectorField {
         return result;
     }
 
+    /**
+     * Calculates the total area of the lens.
+     * @return The total area of the lens.
+     */
     public double getTotalArea() {
         return width * height;
     }
 
+    /**
+     * Computes the loss of the lens based on the target brightnesses.
+     * @param brightnesses A ScalarField representing the target brightnesses.
+     * @return A ScalarField representing the loss of the lens.
+     * @throws Exception If an error occurs during computation.
+     */
     public ScalarField getLoss(ScalarField brightnesses) throws Exception {
         // Given the target brightnesses from the image, computes the loss of this lens
         ScalarField brightnessPercentages = brightnesses.divideBy(brightnesses.getSum());
@@ -65,10 +79,21 @@ public class Lens extends VectorField {
         return brightnessPercentages.minus(areaPercentages);
     }
 
+    /**
+     * Marches the lens points based on the given velocity field.
+     * @param velField The velocity field to march the lens points.
+     * @throws Exception If an error occurs during marching.
+     */
     public void marchPointsBasedOnVelocityField(VectorField velField) throws Exception {
         marchPointsBasedOnVelocityField(velField, 0.5);
     }
 
+    /**
+     * Marches the lens points based on the given velocity field and extent.
+     * @param velField The velocity field to march the lens points.
+     * @param extent A double value between 0 and 1, describing the extent to which the lens is morphed.
+     * @throws Exception If an error occurs during marching.
+     */
     public void marchPointsBasedOnVelocityField(VectorField velField, double extent) throws Exception {
         // Morph the lens based on the velocity field by morphing the lens vertices
         // "extent" is a double value between 0 and 1, describing the extent to which the lens is morphed
@@ -120,6 +145,12 @@ public class Lens extends VectorField {
         }
     }
 
+    /**
+     * Prepares the negative velocity field for marching.
+     * @param velField The velocity field to prepare.
+     * @return The prepared negative velocity field.
+     * @throws Exception If the sizes are incompatible.
+     */
     private VectorField getAndPrepareNegativeVelocityFieldForMarching(VectorField velField) throws Exception {
         if (!((velField.width + 1 == width) && (velField.height + 1 == height))) {
             throw new Exception("Cannot march lens cell vertices based on velocity field if sizes are incompatible");
@@ -147,6 +178,16 @@ public class Lens extends VectorField {
         return velField;
     }
 
+    /**
+     * Calculates the minimum time required for the area enclosed by three moving points to reduce to zero.
+     * @param p1 The first point.
+     * @param p2 The second point.
+     * @param p3 The third point.
+     * @param v1 The velocity of the first point.
+     * @param v2 The velocity of the second point.
+     * @param v3 The velocity of the third point.
+     * @return An OptionalDouble representing the minimum time required, or empty if not possible.
+     */
     private OptionalDouble minTimeToReduceAreaEnclosedByMovingPointsToZero(Vector2D p1, Vector2D p2, Vector2D p3, Vector2D v1, Vector2D v2, Vector2D v3) {
         // Consider three moving points p1, p2 and p3, each with velocity v1, v2 and v3 respectively
         // Returns the minimum amount of time required for the area of the triangle p1-p2-p3 to drop to zero.
@@ -156,6 +197,14 @@ public class Lens extends VectorField {
 
     }
 
+    /**
+     * Calculates the minimum time required for the area enclosed by two moving points and the origin to reduce to zero.
+     * @param p1 The first point.
+     * @param p2 The second point.
+     * @param v1 The velocity of the first point.
+     * @param v2 The velocity of the second point.
+     * @return An OptionalDouble representing the minimum time required, or empty if not possible.
+     */
     private OptionalDouble minTimeToReduceAreaEnclosedByMovingPointsToZero(Vector2D p1, Vector2D p2, Vector2D v1, Vector2D v2) {
         // Consider two moving points p1 and p2, each with velocity v1 and v2 respectively
         // Returns the minimum amount of time required for the area of the triangle O-p1-p2 to drop to zero,
@@ -209,6 +258,13 @@ public class Lens extends VectorField {
         return OptionalDouble.of(Math.min(root1, root2));
     }
 
+    /**
+     * Calculates the surface normals of the lens.
+     * @param refractiveIndexOfAir The refractive index of air.
+     * @param refractiveIndexOfLens The refractive index of the lens.
+     * @param screenDistance A ScalarField representing the screen distance.
+     * @return A VectorField representing the surface normals of the lens.
+     */
     public VectorField getSurfaceNormals(double refractiveIndexOfAir, double refractiveIndexOfLens, ScalarField screenDistance) {
         VectorField result = new VectorField(width, height);
 
@@ -230,6 +286,11 @@ public class Lens extends VectorField {
         return result;
     }
 
+    /**
+     * Exports the lens to an OBJ file.
+     * @param filename The name of the OBJ file to export to.
+     * @param heightmap A ScalarField representing the heightmap.
+     */
     public void exportToOBJ(String filename, ScalarField heightmap) {
         ObjectFileBuilder builder = new ObjectFileBuilder();
 

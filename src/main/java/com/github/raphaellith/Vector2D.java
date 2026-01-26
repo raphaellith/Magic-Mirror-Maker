@@ -2,6 +2,9 @@ package com.github.raphaellith;
 
 import java.util.function.Function;
 
+/**
+ * A class representing a 2D vector with various vector operations.
+ */
 public class Vector2D {
     private double x;
     private double y;

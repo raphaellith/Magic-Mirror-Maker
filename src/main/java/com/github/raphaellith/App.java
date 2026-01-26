@@ -1,7 +1,7 @@
 package com.github.raphaellith;
 
 /**
- * Hello world!
+ * The class containing the main method to run the application.
  */
 public class App {
     public static void main(String[] args) {

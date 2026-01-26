@@ -7,7 +7,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.stream.DoubleStream;
 
-
+/**
+ * A class representing a scalar field as a matrix of Double values.
+ * Provides methods for various operations such as addition, subtraction,
+ * scaling, and exporting to CSV format.
+ */
 public class ScalarField extends Matrix<Double> implements ExportableToCSV {
     public ScalarField(int width, int height) {
         super(width, height);

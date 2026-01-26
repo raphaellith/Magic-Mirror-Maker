@@ -5,6 +5,9 @@ import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class representing a field of 2D vectors.
+ */
 public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
     public VectorField(int width, int height) {
         super(width, height);
@@ -29,6 +32,14 @@ public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
         this(getMatrixOfVectorsFromCSVFile(csvFileName));
     }
 
+    /**
+     * Reads a CSV file and constructs a matrix of Vector2D objects.
+     * The CSV file is expected to have lines in the format: xPos, yPos, vectorX, vectorY
+     *
+     * @param csvFileName The name of the CSV file to read.
+     * @return A Matrix of Vector2D objects.
+     * @throws Exception If an error occurs while reading the file.
+     */
     private static Matrix<Vector2D> getMatrixOfVectorsFromCSVFile(String csvFileName) throws Exception {
         BufferedReader reader = new BufferedReader(new FileReader(csvFileName));
 
@@ -70,10 +81,19 @@ public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
         return matrix;
     }
 
+    /**
+     * Returns a new VectorField where each vector is the negation of the corresponding vector in this field.
+     *
+     * @return A new VectorField with negated vectors.
+     */
     public VectorField negated() {
         return new VectorField(getMapped(Vector2D::negated));
     }
 
+    /**
+     * Exports the vector field to a CSV string.
+     * @return A string in CSV format representing the vector field.
+     */
     @Override
     public String toCSVString() {
         // xPos, yPos, vectorX, vectorY

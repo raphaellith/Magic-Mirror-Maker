@@ -2,6 +2,9 @@ package com.github.raphaellith;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Main class for generating a magic mirror lens based on a target image.
+ */
 public class MagicMirrorMaker {
     private static final double refractiveIndexOfAir = 1;
     private static final double refractiveIndexOfLens = 1.2;

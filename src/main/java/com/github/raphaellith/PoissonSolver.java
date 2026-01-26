@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * A solver for the Poisson equation using iterative methods.
+ */
 public class PoissonSolver {
     /*
     REFERENCES:
@@ -19,6 +22,17 @@ public class PoissonSolver {
         return solvePoisson(f, -1, boundaryConditions, method, stabilisationThreshold, maxUpdates);
     }
 
+    /**
+     * Solve the Poisson equation ∇²φ = f for the scalar field φ using iterative methods.
+     *
+     * @param f                     The source term scalar field.
+     * @param overcorrectionFactor  The overcorrection factor for the iterative update (use -1 for no overcorrection).
+     * @param boundaryConditions    The boundary conditions to apply (Dirichlet or Neumann).
+     * @param method                The iterative method to use (Jacobi or Gauss-Seidel).
+     * @param stabilisationThreshold The threshold for determining when the solution has stabilised.
+     * @param maxUpdates            The maximum number of updates to perform.
+     * @return The solved scalar field φ.
+     */
     public static ScalarField solvePoisson(ScalarField f, double overcorrectionFactor,
                                            PoissonBoundaryConditions boundaryConditions, PoissonMethod method,
                                            double stabilisationThreshold, int maxUpdates) {
@@ -50,6 +64,15 @@ public class PoissonSolver {
         return phi;
     }
 
+    /**
+     * Get the neighbouring elements of a scalar field element at (x, y), considering boundary conditions.
+     *
+     * @param field             The scalar field.
+     * @param x                 The x-coordinate of the element.
+     * @param y                 The y-coordinate of the element.
+     * @param mirrorAtBoundary  Whether to mirror at the boundary (for Neumann conditions).
+     * @return A list of neighbouring element values.
+     */
     private static List<Double> getNeighboursOfScalarFieldElement(ScalarField field, int x, int y, boolean mirrorAtBoundary) {
         if (!mirrorAtBoundary) {
             return field.getNeighboursOfElementAt(x, y);
@@ -68,6 +91,13 @@ public class PoissonSolver {
         );
     }
 
+    /**
+     * Get the ranges of x and y indices to update based on boundary conditions.
+     *
+     * @param phi                 The scalar field being updated.
+     * @param boundaryConditions  The boundary conditions to apply.
+     * @return A map containing the min and max x and y indices for updating.
+     */
     private static HashMap<String, Integer> getXYRangeForUpdate(ScalarField phi, PoissonBoundaryConditions boundaryConditions) {
         HashMap<String, Integer> ranges = new HashMap<>();
 
@@ -89,6 +119,18 @@ public class PoissonSolver {
         return ranges;
     }
 
+    /**
+     * Calculate the updated value at a specific position in the scalar field.
+     *
+     * @param x                    The x-coordinate of the element.
+     * @param y                    The y-coordinate of the element.
+     * @param phi                  The current scalar field.
+     * @param f                    The source term scalar field.
+     * @param oldValue             The old value at (x, y).
+     * @param overcorrectionFactor The overcorrection factor for the update.
+     * @param boundaryConditions   The boundary conditions to apply.
+     * @return The updated value at (x, y).
+     */
     private static double getUpdatedValueAt(int x, int y, ScalarField phi, ScalarField f, double oldValue, double overcorrectionFactor, PoissonBoundaryConditions boundaryConditions) {
         List<Double> neighbours = getNeighboursOfScalarFieldElement(phi, x, y, boundaryConditions == PoissonBoundaryConditions.NEUMANN);
 
@@ -102,6 +144,17 @@ public class PoissonSolver {
         return oldValue + correction * overcorrectionFactor;
     }
 
+    /**
+     * Update the scalar field φ based on the source term f and boundary conditions.
+     *
+     * @param phi                  The current scalar field.
+     * @param f                    The source term scalar field.
+     * @param overcorrectionFactor The overcorrection factor for the update.
+     * @param boundaryConditions   The boundary conditions to apply.
+     * @param method               The iterative method to use (Jacobi or Gauss-Seidel).
+     * @param stabilisationThreshold The threshold for determining when the solution has stabilised.
+     * @return An Optional containing the updated scalar field if not stabilised, or Optional.empty() if stabilised.
+     */
     private static Optional<ScalarField> update(ScalarField phi, ScalarField f, double overcorrectionFactor, PoissonBoundaryConditions boundaryConditions, PoissonMethod method, double stabilisationThreshold) {
         /*
         Returns:

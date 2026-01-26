@@ -7,6 +7,11 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
+/**
+ * A generic matrix class that supports various operations such as mapping, zipping, and retrieving neighbors.
+ *
+ * @param <T> The type of elements stored in the matrix.
+ */
 public class Matrix<T> {
     protected final int width;
     protected final int height;
@@ -42,14 +47,35 @@ public class Matrix<T> {
         return result.toString();
     }
 
+    /**
+     * Check if the given indices are valid for this matrix.
+     *
+     * @param x The x index.
+     * @param y The y index.
+     * @return True if the indices are valid, false otherwise.
+     */
     public boolean validIndices(int x, int y) {
         return 0 <= x && x < width && 0 <= y && y < height;
     }
 
+    /**
+     * Check if this matrix has the same shape as another matrix.
+     *
+     * @param otherMatrix The other matrix to compare with.
+     * @param <T2> The type of elements in the other matrix.
+     * @return True if both matrices have the same width and height, false otherwise.
+     */
     public <T2> boolean hasSameShapeAs(Matrix<T2> otherMatrix) {
         return width == otherMatrix.width && height == otherMatrix.height;
     }
 
+    /**
+     * Apply a mapping function to each element of the matrix and return a new matrix with the results.
+     *
+     * @param func The mapping function to apply.
+     * @param <R> The type of elements in the resulting matrix.
+     * @return A new matrix containing the mapped elements.
+     */
     public <R> Matrix<R> getMapped(Function<T, R> func) {
         Matrix<R> result = new Matrix<>(width, height);
         for (int y = 0; y < height; y++) {
@@ -60,6 +86,16 @@ public class Matrix<T> {
         return result;
     }
 
+    /**
+     * Combine this matrix with another matrix using a binary function and return a new matrix with the results.
+     *
+     * @param otherMatrix The other matrix to combine with.
+     * @param func The binary function to apply to corresponding elements.
+     * @param <T2> The type of elements in the other matrix.
+     * @param <R> The type of elements in the resulting matrix.
+     * @return A new matrix containing the results of the binary function.
+     * @throws Exception If the matrices do not have the same shape.
+     */
     public <T2, R> Matrix<R> getZippedWith(Matrix<T2> otherMatrix, BiFunction<T, T2, R> func) throws Exception {
         if (!hasSameShapeAs(otherMatrix)) {
             throw new Exception("Cannot perform zip operation on matrices of different sizes");
@@ -77,14 +113,35 @@ public class Matrix<T> {
         return result;
     }
 
+    /**
+     * Get the element at the specified coordinates.
+     *
+     * @param x The x coordinate.
+     * @param y The y coordinate.
+     * @return The element at the specified coordinates.
+     */
     public T getElement(int x, int y) {
         return matrix[y][x];
     }
 
+    /**
+     * Set the element at the specified coordinates.
+     *
+     * @param x The x coordinate.
+     * @param y The y coordinate.
+     * @param val The value to set.
+     */
     public void setElement(int x, int y, T val) {
         matrix[y][x] = val;
     }
 
+    /**
+     * Get the neighbors of the element at the specified coordinates (up, down, left, right).
+     *
+     * @param x The x coordinate.
+     * @param y The y coordinate.
+     * @return A list of neighboring elements.
+     */
     public List<T> getNeighboursOfElementAt(int x, int y) {
         return Stream.of(
                 new Pair<>(x + 1, y),
@@ -97,6 +154,12 @@ public class Matrix<T> {
                 .toList();
     }
 
+    /**
+     * Copy the elements of this matrix into another matrix.
+     *
+     * @param otherMatrix The matrix to copy elements into.
+     * @return A new matrix with the elements copied from this matrix.
+     */
     public Matrix<T> copiedInto(Matrix<T> otherMatrix) {
         // Copies elements into first copy of the otherMatrix, not necessarily of the same size.
         // If this matrix is smaller than the otherMatrix, the other elements in the otherMatrix are unbothered.
@@ -112,10 +175,20 @@ public class Matrix<T> {
         return otherMatrix;
     }
 
+    /**
+     * Convert the matrix to a stream of its elements.
+     *
+     * @return A stream containing all elements of the matrix.
+     */
     public Stream<T> asStream() {
         return Arrays.stream(matrix).flatMap(Arrays::stream);
     }
 
+    /**
+     * Get all groups of coordinates that form 1x1 squares in the matrix.
+     *
+     * @return A list of arrays, each containing four coordinate pairs that form a square.
+     */
     @SuppressWarnings("unchecked")
     private ArrayList<Pair<Integer, Integer>[]> getAllSquareCoordGroups() {
         // Returns a list of Pair<Integer, Integer> arrays, each containing four coordinates that in the matrix forms a
@@ -138,6 +211,11 @@ public class Matrix<T> {
         return result;
     }
 
+    /**
+     * Get all groups of coordinates that form triangles in the matrix.
+     *
+     * @return A list of arrays, each containing three coordinate pairs that form a triangle.
+     */
     @SuppressWarnings("unchecked")
     public ArrayList<Pair<Integer, Integer>[]> getAllTriangleCoordGroups() {
         /*
