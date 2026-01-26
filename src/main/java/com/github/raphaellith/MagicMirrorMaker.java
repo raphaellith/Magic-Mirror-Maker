@@ -1,5 +1,8 @@
 package com.github.raphaellith;
 
+import com.github.raphaellith.filehandlers.ImageHandler;
+import com.github.raphaellith.maths.*;
+
 import java.awt.image.BufferedImage;
 
 /**

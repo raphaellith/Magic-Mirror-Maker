@@ -1,4 +1,4 @@
-package com.github.raphaellith;
+package com.github.raphaellith.filehandlers;
 
 import java.io.FileWriter;
 import java.io.IOException;

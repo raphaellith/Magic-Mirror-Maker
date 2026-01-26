@@ -1,4 +1,7 @@
-package com.github.raphaellith;
+package com.github.raphaellith.maths;
+
+import com.github.raphaellith.filehandlers.ExportableToCSV;
+import com.github.raphaellith.filehandlers.ImageHandler;
 
 import java.awt.image.BufferedImage;
 import java.io.BufferedReader;

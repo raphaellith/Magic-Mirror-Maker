@@ -1,4 +1,4 @@
-package com.github.raphaellith;
+package com.github.raphaellith.utils;
 
 /**
  * Utility class for double precision operations.

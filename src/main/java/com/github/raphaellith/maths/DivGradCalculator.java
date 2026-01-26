@@ -1,4 +1,4 @@
-package com.github.raphaellith;
+package com.github.raphaellith.maths;
 
 /**
  * Utility class to calculate the gradient of a scalar field and the divergence of a vector field using finite

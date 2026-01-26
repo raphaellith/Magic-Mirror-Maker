@@ -1,4 +1,4 @@
-package com.github.raphaellith;
+package com.github.raphaellith.maths;
 
 import java.util.ArrayList;
 import java.util.Arrays;

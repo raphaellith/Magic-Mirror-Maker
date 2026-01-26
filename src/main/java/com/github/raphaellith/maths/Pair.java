@@ -1,4 +1,4 @@
-package com.github.raphaellith;
+package com.github.raphaellith.maths;
 
 /**
  * A generic pair record to hold two related objects.

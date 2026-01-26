@@ -1,5 +1,7 @@
 package com.github.raphaellith;
 
+import com.github.raphaellith.maths.Lens;
+
 /**
  * The class containing the main method to run the application.
  */
