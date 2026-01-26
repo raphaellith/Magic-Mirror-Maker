@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 import java.io.FileWriter;
 import java.io.IOException;
 

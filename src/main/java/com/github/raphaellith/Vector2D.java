@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 import java.util.function.Function;
 
 public class Vector2D {

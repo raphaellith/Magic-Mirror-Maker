@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 import java.awt.image.BufferedImage;
 
 public class MagicMirrorMaker {

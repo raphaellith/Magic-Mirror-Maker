@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 import java.io.*;
 
 public interface ExportableToCSV {  // For classes that can be exported as a CSV file

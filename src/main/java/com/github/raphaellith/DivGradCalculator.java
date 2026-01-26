@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 public class DivGradCalculator {
     // REFERENCE:
     // https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/6%3A_Finite_Difference_Approximation

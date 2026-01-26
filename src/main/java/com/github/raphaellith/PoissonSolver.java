@@ -1,3 +1,5 @@
+package com.github.raphaellith;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -26,8 +28,8 @@ public class PoissonSolver {
         // Solving is trivial when the matrix is small enough
         int minSideLen = Math.min(phi.width, phi.height);
         switch (boundaryConditions) {
-            case PoissonBoundaryConditions.DIRICHLET -> { if (minSideLen <= 2) { return phi; } }
-            case PoissonBoundaryConditions.NEUMANN -> { if (minSideLen == 1) { return phi; } }
+            case DIRICHLET -> { if (minSideLen <= 2) { return phi; } }
+            case NEUMANN -> { if (minSideLen == 1) { return phi; } }
         }
 
         int updates = 0;
