@@ -13,6 +13,7 @@ import java.util.stream.Stream;
  * @param <T> The type of elements stored in the matrix.
  */
 public class Matrix<T> {
+  // TODO: width and height should be private?
   protected final int width;
   protected final int height;
   protected final T[][] matrix;
@@ -55,6 +56,7 @@ public class Matrix<T> {
     return height;
   }
 
+  // TODO: Rename to isValidIndex?
   /**
    * Check if the given indices are valid for this matrix.
    *
