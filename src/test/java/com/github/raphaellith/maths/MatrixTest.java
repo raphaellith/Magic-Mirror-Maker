@@ -13,7 +13,7 @@ class MatrixTest {
     matrix = new Matrix<>(3, 3);
     for (int y = 0; y < matrix.getHeight(); y++) {
       for (int x = 0; x < matrix.getWidth(); x++) {
-        matrix.matrix[y][x] = y * matrix.getWidth() + x;
+        matrix.setElement(x, y, y * matrix.getWidth() + x);
       }
     }
   }
@@ -69,7 +69,7 @@ class MatrixTest {
     Matrix<Integer> otherMatrix = new Matrix<>(3, 3);
     for (int y = 0; y < otherMatrix.getHeight(); y++) {
       for (int x = 0; x < otherMatrix.getWidth(); x++) {
-        otherMatrix.matrix[y][x] = 1;
+        otherMatrix.setElement(x, y, 1);
       }
     }
 

@@ -22,7 +22,7 @@ public class Matrix<T> {
   public Matrix(int width, int height) {
     this.width = width;
     this.height = height;
-    this.matrix = (T[][]) new Object[width][height];
+    this.matrix = (T[][]) new Object[height][width];
   }
 
   public Matrix(Matrix<T> m) {
