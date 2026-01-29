@@ -6,9 +6,8 @@ import java.util.function.Function;
  * A class representing a 2D vector with various vector operations.
  */
 public class Vector2D {
-  // TODO: Make this class immutable (final attributes)
-  private double x;
-  private double y;
+  private final double x;
+  private final double y;
 
   public Vector2D(double x, double y) {
     this.x = x;
@@ -32,12 +31,12 @@ public class Vector2D {
     return y;
   }
 
-  public void setX(double x) {
-    this.x = x;
+  public Vector2D withX(double x) {
+    return new Vector2D(x, y);
   }
 
-  public void setY(double y) {
-    this.y = y;
+  public Vector2D withY(double y) {
+    return new Vector2D(x, y);
   }
 
   public Vector2D plus(Vector2D otherVector) {
@@ -55,10 +54,6 @@ public class Vector2D {
   public Vector2D negated() {
     return new Vector2D(-x, -y);
   }
-
-//  public double length() {
-//    return Math.sqrt(x * x + y * y);
-//  }
 
   public Vector2D getMapped(Function<Double, Double> func) {
     return new Vector2D(func.apply(getX()), func.apply(getY()));

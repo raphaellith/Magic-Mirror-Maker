@@ -176,12 +176,12 @@ public class Lens extends VectorField {
     }
 
     for (int x = 0; x < width; x++) {
-      velField.getElement(x, 0).setY(0);
-      velField.getElement(x, height - 1).setY(0);
+      velField.setElement(x, 0, velField.getElement(x, 0).withY(0));
+      velField.setElement(x, height - 1, velField.getElement(x, height - 1).withY(0));
     }
     for (int y = 0; y < height; y++) {
-      velField.getElement(0, y).setX(0);
-      velField.getElement(width - 1, y).setX(0);
+      velField.setElement(0, y, velField.getElement(0, y).withX(0));
+      velField.setElement(width - 1, y, velField.getElement(width - 1, y).withX(0));
     }
 
     return velField;
