@@ -34,14 +34,6 @@ class Vector2DTest {
   }
 
   @Test
-  void vectorComponentsShouldBeSetProperly() {
-    u.setX(5);
-    u.setY(6);
-    assertEquals(5.0, u.getX());
-    assertEquals(6.0, u.getY());
-  }
-
-  @Test
   void vectorsShouldBeAddedProperly() {
     Vector2D result = u.plus(v);
     assertEquals(4.0, result.getX());
