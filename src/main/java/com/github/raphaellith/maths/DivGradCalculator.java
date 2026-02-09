@@ -36,8 +36,8 @@ public class DivGradCalculator {
    * @return The divergence scalar field.
    */
   public static ScalarField getDivergence(VectorField field) {
-    ScalarField xComponents = new ScalarField(field.getMapped(Vector2D::getX));
-    ScalarField yComponents = new ScalarField(field.getMapped(Vector2D::getY));
+    ScalarField xComponents = new ScalarField(field.map(Vector2D::getX));
+    ScalarField yComponents = new ScalarField(field.map(Vector2D::getY));
 
     ScalarField divergence = new ScalarField(field.width, field.height);
 

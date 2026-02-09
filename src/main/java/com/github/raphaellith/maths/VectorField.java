@@ -89,7 +89,7 @@ public class VectorField extends DiscreteField<Vector2D> implements ExportableTo
    * @return A new VectorField with negated vectors.
    */
   public VectorField negated() {
-    return new VectorField(getMapped(Vector2D::negated));
+    return new VectorField(map(Vector2D::negated));
   }
 
   /**

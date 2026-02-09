@@ -37,7 +37,7 @@ public class DiscreteField<T> implements Gridlike<T> {
     this(discreteField.width, discreteField.height);
     for (int row = 0; row < height; row++) {
       for (int col = 0; col < width; col++) {
-        field[row][col] = discreteField.getElement(col, row);
+        setElement(row, col, discreteField.getElement(row, col));
       }
     }
   }
@@ -50,7 +50,7 @@ public class DiscreteField<T> implements Gridlike<T> {
     StringBuilder result = new StringBuilder("[\n");
     for (int row = 0; row < height; row++) {
       for (int col = 0; col < width; col++) {
-        result.append(getElement(col, row));
+        result.append(getElement(row, col));
         result.append('\t');
       }
       result.append('\n');
@@ -74,7 +74,7 @@ public class DiscreteField<T> implements Gridlike<T> {
    * @param <R>  The type of elements in the resultant field.
    * @return A new discrete field containing the mapped elements.
    */
-  public <R> DiscreteField<R> getMapped(Function<T, R> func) {
+  public <R> DiscreteField<R> map(Function<T, R> func) {
     DiscreteField<R> result = new DiscreteField<>(width, height);
     for (int row = 0; row < height; row++) {
       for (int col = 0; col < width; col++) {
@@ -94,7 +94,7 @@ public class DiscreteField<T> implements Gridlike<T> {
    * @return A new discrete field containing the results of the binary function.
    * @throws Exception If the matrices do not have the same shape.
    */
-  public <T2, R> DiscreteField<R> getZippedWith(DiscreteField<T2> otherDiscreteField, BiFunction<T, T2, R> func) throws Exception {
+  public <T2, R> DiscreteField<R> zipWith(DiscreteField<T2> otherDiscreteField, BiFunction<T, T2, R> func) throws Exception {
     if (!hasSameShapeAs(otherDiscreteField)) {
       throw new Exception("Cannot perform zip operation on matrices of different sizes");
     }
@@ -103,7 +103,7 @@ public class DiscreteField<T> implements Gridlike<T> {
 
     for (int row = 0; row < height; row++) {
       for (int col = 0; col < width; col++) {
-        R funcOutput = func.apply(getElement(col, row), otherDiscreteField.getElement(col, row));
+        R funcOutput = func.apply(getElement(row, col), otherDiscreteField.getElement(row, col));
         result.setElement(row, col, funcOutput);
       }
     }
@@ -140,6 +140,7 @@ public class DiscreteField<T> implements Gridlike<T> {
    * @return A new discrete field with the elements copied from this discrete field.
    */
   public DiscreteField<T> copiedInto(DiscreteField<T> otherDiscreteField) {
+    // TODO: Does this really need to be a method?
     // Copies elements into first copy of the otherDiscreteField, not necessarily of the same size.
     // If this matrix is smaller than the otherDiscreteField, the other elements in the otherDiscreteField are unbothered.
     // If this matrix is larger than the otherDiscreteField, the surplus elements are ignored.
@@ -148,7 +149,7 @@ public class DiscreteField<T> implements Gridlike<T> {
 
     for (int row = 0; row < Math.min(height, otherDiscreteField.height); row++) {
       for (int col = 0; col < Math.min(width, otherDiscreteField.width); col++) {
-        otherDiscreteField.setElement(col, row, getElement(col, row));
+        otherDiscreteField.setElement(row, col, getElement(row, col));
       }
     }
     return otherDiscreteField;

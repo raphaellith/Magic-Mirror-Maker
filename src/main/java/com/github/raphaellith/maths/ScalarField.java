@@ -29,9 +29,9 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
 
   public ScalarField(DiscreteField<Double> matrix) {
     super(matrix.width, matrix.height);
-    for (int x = 0; x < width; x++) {
-      for (int y = 0; y < height; y++) {
-        setElement(x, y, matrix.getElement(x, y));
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        setElement(row, col, matrix.getElement(row, col));
       }
     }
   }
@@ -39,11 +39,10 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
   public ScalarField(BufferedImage img) {  // Image file
     super(img.getWidth(), img.getHeight());
 
-    for (int x = 0; x < width; x++) {
-      for (int y = 0; y < height; y++) {
-        int color = img.getRGB(x, y);
-
-        setElement(x, y, (double) ImageHandler.toGreyscaleValue(color));
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        int color = img.getRGB(col, row);
+        setElement(row, col, (double) ImageHandler.toGreyscaleValue(color));
       }
     }
   }
@@ -68,9 +67,9 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
 
     // Convert ArrayList to actual Matrix object
     DiscreteField<Double> matrix = new DiscreteField<>(tempMatrix.getFirst().length, tempMatrix.size());
-    for (int y = 0; y < matrix.height; y++) {
-      for (int x = 0; x < matrix.width; x++) {
-        matrix.setElement(x, y, tempMatrix.get(y)[x]);
+    for (int row = 0; row < matrix.height; row++) {
+      for (int col = 0; col < matrix.width; col++) {
+        matrix.setElement(row, col, tempMatrix.get(row)[col]);
       }
     }
     return matrix;
@@ -78,9 +77,9 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
 
   public static ScalarField filledWith(int width, int height, double val) {
     ScalarField result = new ScalarField(width, height);
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        result.setElement(x, y, val);
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        result.setElement(col, row, val);
       }
     }
     return result;
@@ -95,15 +94,15 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
   }
 
   public ScalarField plus(ScalarField s) throws Exception {
-    return new ScalarField(getZippedWith(s, Double::sum));
+    return new ScalarField(zipWith(s, Double::sum));
   }
 
   public ScalarField minus(ScalarField s) throws Exception {
-    return new ScalarField(getZippedWith(s, (a, b) -> a - b));
+    return new ScalarField(zipWith(s, (a, b) -> a - b));
   }
 
   public ScalarField times(double factor) {
-    return new ScalarField(getMapped(x -> x * factor));
+    return new ScalarField(map(x -> x * factor));
   }
 
   public ScalarField divideBy(double divisor) {
@@ -115,10 +114,10 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
     // Displays doubles row by row
     StringBuilder result = new StringBuilder();
 
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        result.append(getElement(x, y));
-        if (x != width - 1) {
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        result.append(getElement(col, row));
+        if (col != width - 1) {
           result.append(", ");
         }
       }
@@ -126,23 +125,5 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
     }
 
     return result.toString();
-  }
-
-  @SuppressWarnings("unchecked")
-  public Double[] getNthRow(int y) {
-    Double[] row = new Double[width];
-    for (int x = 0; x < width; x++) {
-      row[x] = getElement(x, y);
-    }
-    return row;
-  }
-
-  @SuppressWarnings("unchecked")
-  public Double[] getNthColumn(int x) {
-    Double[] col = new Double[height];
-    for (int y = 0; y < height; y++) {
-      col[y] = getElement(x, y);
-    }
-    return col;
   }
 }

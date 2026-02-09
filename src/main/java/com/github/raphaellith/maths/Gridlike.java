@@ -1,5 +1,6 @@
 package com.github.raphaellith.maths;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -50,6 +51,38 @@ public interface Gridlike<T> {
    */
   default <T2> boolean hasSameShapeAs(Gridlike<T2> otherGridlike) {
     return getWidth() == otherGridlike.getWidth() && getHeight() == otherGridlike.getHeight();
+  }
+
+  /**
+   * Get the elements of the n-th row as a list.
+   *
+   * @param row The row index.
+   * @return A list containing the elements of the n-th row.
+   */
+  default List<T> getNthRow(int row) {
+    int rowLength = getWidth();
+    ArrayList<T> rowArray = new ArrayList<>();
+
+    for (int col = 0; col < rowLength; col++) {
+      rowArray.add(getElement(row, col));
+    }
+    return rowArray;
+  }
+
+  /**
+   * Get the elements of the n-th column as a list.
+   *
+   * @param col The column index.
+   * @return A list containing the elements of the n-th column.
+   */
+  default List<T> getNthColumn(int col) {
+    int colLength = getHeight();
+    ArrayList<T> colArray = new ArrayList<>();
+
+    for (int row = 0; row < colLength; row++) {
+      colArray.add(getElement(row, col));
+    }
+    return colArray;
   }
 
   /**
