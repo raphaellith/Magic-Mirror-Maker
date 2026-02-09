@@ -15,7 +15,7 @@ import java.util.stream.DoubleStream;
  * Provides methods for various operations such as addition, subtraction,
  * scaling, and exporting to CSV format.
  */
-public class ScalarField extends Matrix<Double> implements ExportableToCSV {
+public class ScalarField extends DiscreteField<Double> implements ExportableToCSV {
   public ScalarField(int width, int height) {
     super(width, height);
 
@@ -27,7 +27,7 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
     }
   }
 
-  public ScalarField(Matrix<Double> matrix) {
+  public ScalarField(DiscreteField<Double> matrix) {
     super(matrix.width, matrix.height);
     for (int x = 0; x < width; x++) {
       for (int y = 0; y < height; y++) {
@@ -52,7 +52,7 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
     this(getMatrixOfDoublesFromCSVFile(csvFileName));
   }
 
-  private static Matrix<Double> getMatrixOfDoublesFromCSVFile(String csvFileName) throws Exception {
+  private static DiscreteField<Double> getMatrixOfDoublesFromCSVFile(String csvFileName) throws Exception {
     BufferedReader reader = new BufferedReader(new FileReader(csvFileName));
 
     // Create first tempMatrix (not of class Matrix) that is resizable; read elements from CSV file
@@ -67,7 +67,7 @@ public class ScalarField extends Matrix<Double> implements ExportableToCSV {
     }
 
     // Convert ArrayList to actual Matrix object
-    Matrix<Double> matrix = new Matrix<>(tempMatrix.getFirst().length, tempMatrix.size());
+    DiscreteField<Double> matrix = new DiscreteField<>(tempMatrix.getFirst().length, tempMatrix.size());
     for (int y = 0; y < matrix.height; y++) {
       for (int x = 0; x < matrix.width; x++) {
         matrix.setElement(x, y, tempMatrix.get(y)[x]);

@@ -10,7 +10,7 @@ import java.util.HashMap;
 /**
  * Class representing a field of 2D vectors.
  */
-public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
+public class VectorField extends DiscreteField<Vector2D> implements ExportableToCSV {
   public VectorField(int width, int height) {
     super(width, height);
 
@@ -21,7 +21,7 @@ public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
     }
   }
 
-  public VectorField(Matrix<Vector2D> matrix) {
+  public VectorField(DiscreteField<Vector2D> matrix) {
     super(matrix.width, matrix.height);
     for (int x = 0; x < width; x++) {
       for (int y = 0; y < height; y++) {
@@ -42,7 +42,7 @@ public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
    * @return A Matrix of Vector2D objects.
    * @throws Exception If an error occurs while reading the file.
    */
-  private static Matrix<Vector2D> getMatrixOfVectorsFromCSVFile(String csvFileName) throws Exception {
+  private static DiscreteField<Vector2D> getMatrixOfVectorsFromCSVFile(String csvFileName) throws Exception {
     BufferedReader reader = new BufferedReader(new FileReader(csvFileName));
 
     int xMax = 0;
@@ -70,7 +70,7 @@ public class VectorField extends Matrix<Vector2D> implements ExportableToCSV {
       rows.add(rowData);
     }
 
-    Matrix<Vector2D> matrix = new Matrix<>(xMax + 1, yMax + 1);
+    DiscreteField<Vector2D> matrix = new DiscreteField<>(xMax + 1, yMax + 1);
 
     for (HashMap<String, Number> rowData : rows) {
       matrix.setElement(

@@ -6,11 +6,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MatrixTest {
-  private Matrix<Integer> matrix;
+  private DiscreteField<Integer> matrix;
 
   @BeforeEach
   void setUp() {
-    matrix = new Matrix<>(3, 3);
+    matrix = new DiscreteField<>(3, 3);
     for (int y = 0; y < matrix.getHeight(); y++) {
       for (int x = 0; x < matrix.getWidth(); x++) {
         matrix.setElement(x, y, y * matrix.getWidth() + x);
@@ -46,8 +46,8 @@ class MatrixTest {
 
   @Test
   void sameShapeShouldBeDeterminedProperly() {
-    Matrix<Integer> sameShapeMatrix = new Matrix<>(3, 3);
-    Matrix<Integer> differentShapeMatrix = new Matrix<>(2, 3);
+    DiscreteField<Integer> sameShapeMatrix = new DiscreteField<>(3, 3);
+    DiscreteField<Integer> differentShapeMatrix = new DiscreteField<>(2, 3);
 
     assertTrue(matrix.hasSameShapeAs(sameShapeMatrix));
     assertFalse(matrix.hasSameShapeAs(differentShapeMatrix));
@@ -55,7 +55,7 @@ class MatrixTest {
 
   @Test
   void matrixShouldBeMappedProperly() {
-    Matrix<Integer> mappedMatrix = matrix.getMapped(element -> element * 2);
+    DiscreteField<Integer> mappedMatrix = matrix.getMapped(element -> element * 2);
 
     for (int y = 0; y < matrix.getHeight(); y++) {
       for (int x = 0; x < matrix.getWidth(); x++) {
@@ -66,14 +66,14 @@ class MatrixTest {
 
   @Test
   void matrixShouldBeZippedProperly() throws Exception {
-    Matrix<Integer> otherMatrix = new Matrix<>(3, 3);
+    DiscreteField<Integer> otherMatrix = new DiscreteField<>(3, 3);
     for (int y = 0; y < otherMatrix.getHeight(); y++) {
       for (int x = 0; x < otherMatrix.getWidth(); x++) {
         otherMatrix.setElement(x, y, 1);
       }
     }
 
-    Matrix<Integer> zippedMatrix = matrix.getZippedWith(otherMatrix, Integer::sum);
+    DiscreteField<Integer> zippedMatrix = matrix.getZippedWith(otherMatrix, Integer::sum);
 
     for (int y = 0; y < matrix.getHeight(); y++) {
       for (int x = 0; x < matrix.getWidth(); x++) {
@@ -84,7 +84,7 @@ class MatrixTest {
 
   @Test
   void exceptionShouldBeThrownForZippingDifferentShapes() {
-    Matrix<Integer> differentShapeMatrix = new Matrix<>(2, 2);
+    DiscreteField<Integer> differentShapeMatrix = new DiscreteField<>(2, 2);
     assertThrows(Exception.class, () -> {
       matrix.getZippedWith(differentShapeMatrix, Integer::sum);
     });
