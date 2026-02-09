@@ -2,43 +2,55 @@ package com.github.raphaellith.maths;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
- * A generic matrix class that supports various operations such as mapping, zipping, and retrieving neighbors.
+ * Represents a discrete field as a 2D matrix of elements of type T.
  *
  * @param <T> The type of elements stored in the matrix.
  */
-public class DiscreteField<T> {
+public class DiscreteField<T> implements Gridlike<T> {
   protected final int width;
   protected final int height;
-  protected final T[][] matrix;
+  private final T[][] field;
 
+  /**
+   * Construct a new DiscreteField with the specified width and height.
+   * @param width  The width of the matrix.
+   * @param height The height of the matrix.
+   */
   @SuppressWarnings("unchecked")
   public DiscreteField(int width, int height) {
     this.width = width;
     this.height = height;
-    this.matrix = (T[][]) new Object[height][width];
+    this.field = (T[][]) new Object[height][width];
   }
 
-  public DiscreteField(DiscreteField<T> m) {
-    this(m.width, m.height);
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        matrix[y][x] = m.getElement(x, y);
+  /**
+   * Construct a new DiscreteField by copying the elements of another DiscreteField.
+   *
+   * @param discreteField The DiscreteField to copy elements from.
+   */
+  public DiscreteField(DiscreteField<T> discreteField) {
+    this(discreteField.width, discreteField.height);
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        field[row][col] = discreteField.getElement(col, row);
       }
     }
   }
 
+  /**
+   * Convert the matrix to a string representation for easy visualization.
+   */
   @Override
   public String toString() {
     StringBuilder result = new StringBuilder("[\n");
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        result.append(getElement(x, y));
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        result.append(getElement(col, row));
         result.append('\t');
       }
       result.append('\n');
@@ -55,67 +67,44 @@ public class DiscreteField<T> {
     return height;
   }
 
-  // TODO: Rename to isValidIndex?
   /**
-   * Check if the given indices are valid for this matrix.
-   *
-   * @param x The x index.
-   * @param y The y index.
-   * @return True if the indices are valid, false otherwise.
-   */
-  public boolean validIndices(int x, int y) {
-    return 0 <= x && x < width && 0 <= y && y < height;
-  }
-
-  /**
-   * Check if this matrix has the same shape as another matrix.
-   *
-   * @param otherMatrix The other matrix to compare with.
-   * @param <T2>        The type of elements in the other matrix.
-   * @return True if both matrices have the same width and height, false otherwise.
-   */
-  public <T2> boolean hasSameShapeAs(DiscreteField<T2> otherMatrix) {
-    return width == otherMatrix.width && height == otherMatrix.height;
-  }
-
-  /**
-   * Apply a mapping function to each element of the matrix and return a new matrix with the results.
+   * Apply a mapping function to each element of the field and return a new discrete field with the results.
    *
    * @param func The mapping function to apply.
-   * @param <R>  The type of elements in the resulting matrix.
-   * @return A new matrix containing the mapped elements.
+   * @param <R>  The type of elements in the resultant field.
+   * @return A new discrete field containing the mapped elements.
    */
   public <R> DiscreteField<R> getMapped(Function<T, R> func) {
     DiscreteField<R> result = new DiscreteField<>(width, height);
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        result.setElement(x, y, func.apply(matrix[y][x]));
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        result.setElement(row, col, func.apply(getElement(row, col)));
       }
     }
     return result;
   }
 
   /**
-   * Combine this matrix with another matrix using a binary function and return a new matrix with the results.
+   * Combine this discrete field with another discrete field using a binary function and return a new field with the results.
    *
-   * @param otherMatrix The other matrix to combine with.
+   * @param otherDiscreteField The other discrete field to combine with.
    * @param func        The binary function to apply to corresponding elements.
-   * @param <T2>        The type of elements in the other matrix.
-   * @param <R>         The type of elements in the resulting matrix.
-   * @return A new matrix containing the results of the binary function.
+   * @param <T2>        The type of elements in the other discrete field..
+   * @param <R>         The type of elements in the resulting discrete field.
+   * @return A new discrete field containing the results of the binary function.
    * @throws Exception If the matrices do not have the same shape.
    */
-  public <T2, R> DiscreteField<R> getZippedWith(DiscreteField<T2> otherMatrix, BiFunction<T, T2, R> func) throws Exception {
-    if (!hasSameShapeAs(otherMatrix)) {
+  public <T2, R> DiscreteField<R> getZippedWith(DiscreteField<T2> otherDiscreteField, BiFunction<T, T2, R> func) throws Exception {
+    if (!hasSameShapeAs(otherDiscreteField)) {
       throw new Exception("Cannot perform zip operation on matrices of different sizes");
     }
 
     DiscreteField<R> result = new DiscreteField<>(width, height);
 
-    for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        R funcOutput = func.apply(getElement(x, y), otherMatrix.getElement(x, y));
-        result.setElement(x, y, funcOutput);
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        R funcOutput = func.apply(getElement(col, row), otherDiscreteField.getElement(col, row));
+        result.setElement(row, col, funcOutput);
       }
     }
 
@@ -125,72 +114,53 @@ public class DiscreteField<T> {
   /**
    * Get the element at the specified coordinates.
    *
-   * @param x The x coordinate.
-   * @param y The y coordinate.
+   * @param row The row coordinate.
+   * @param col The column coordinate.
    * @return The element at the specified coordinates.
    */
-  public T getElement(int x, int y) {
-    return matrix[y][x];
+  public T getElement(int row, int col) {
+    return field[row][col];
   }
 
   /**
    * Set the element at the specified coordinates.
    *
-   * @param x   The x coordinate.
-   * @param y   The y coordinate.
+   * @param row The row coordinate.
+   * @param col The column coordinate.
    * @param val The value to set.
    */
-  public void setElement(int x, int y, T val) {
-    matrix[y][x] = val;
+  public void setElement(int row, int col, T val) {
+    field[row][col] = val;
   }
 
   /**
-   * Get the neighbors of the element at the specified coordinates (up, down, left, right).
+   * Copy the elements of this discrete field into another discrete field.
    *
-   * @param x The x coordinate.
-   * @param y The y coordinate.
-   * @return A list of neighboring elements.
+   * @param otherDiscreteField The discrete field to copy elements into.
+   * @return A new discrete field with the elements copied from this discrete field.
    */
-  public List<T> getNeighboursOfElementAt(int x, int y) {
-    return Stream.of(
-                    new Pair<>(x + 1, y),
-                    new Pair<>(x, y + 1),
-                    new Pair<>(x - 1, y),
-                    new Pair<>(x, y - 1)
-            )
-            .filter(pair -> validIndices(pair.first(), pair.second()))
-            .map(pair -> getElement(pair.first(), pair.second()))
-            .toList();
-  }
+  public DiscreteField<T> copiedInto(DiscreteField<T> otherDiscreteField) {
+    // Copies elements into first copy of the otherDiscreteField, not necessarily of the same size.
+    // If this matrix is smaller than the otherDiscreteField, the other elements in the otherDiscreteField are unbothered.
+    // If this matrix is larger than the otherDiscreteField, the surplus elements are ignored.
 
-  /**
-   * Copy the elements of this matrix into another matrix.
-   *
-   * @param otherMatrix The matrix to copy elements into.
-   * @return A new matrix with the elements copied from this matrix.
-   */
-  public DiscreteField<T> copiedInto(DiscreteField<T> otherMatrix) {
-    // Copies elements into first copy of the otherMatrix, not necessarily of the same size.
-    // If this matrix is smaller than the otherMatrix, the other elements in the otherMatrix are unbothered.
-    // If this matrix is larger than the otherMatrix, the surplus elements are ignored.
+    otherDiscreteField = new DiscreteField<>(otherDiscreteField);
 
-    otherMatrix = new DiscreteField<>(otherMatrix);
-
-    for (int y = 0; y < Math.min(height, otherMatrix.height); y++) {
-      for (int x = 0; x < Math.min(width, otherMatrix.width); x++) {
-        otherMatrix.setElement(x, y, getElement(x, y));
+    for (int row = 0; row < Math.min(height, otherDiscreteField.height); row++) {
+      for (int col = 0; col < Math.min(width, otherDiscreteField.width); col++) {
+        otherDiscreteField.setElement(col, row, getElement(col, row));
       }
     }
-    return otherMatrix;
+    return otherDiscreteField;
   }
 
   /**
-   * Convert the matrix to a stream of its elements.
+   * Convert the discrete field to a stream of its elements.
    *
    * @return A stream containing all elements of the matrix.
    */
   public Stream<T> asStream() {
-    return Arrays.stream(matrix).flatMap(Arrays::stream);
+    return Arrays.stream(field).flatMap(Arrays::stream);
   }
 
   /**
@@ -205,13 +175,13 @@ public class DiscreteField<T> {
     // Each Pair<Integer, Integer> array describes squares in clockwise order, starting with the top left corner
 
     ArrayList<Pair<Integer, Integer>[]> result = new ArrayList<>();
-    for (int y = 0; y < height - 1; y++) {
-      for (int x = 0; x < width - 1; x++) {
+    for (int row = 0; row < height - 1; row++) {
+      for (int col = 0; col < width - 1; col++) {
         Pair<Integer, Integer>[] squareVertices = new Pair[]{
-                new Pair<>(x, y),
-                new Pair<>(x + 1, y),
-                new Pair<>(x + 1, y + 1),
-                new Pair<>(x, y + 1)
+                new Pair<>(col, row),
+                new Pair<>(col + 1, row),
+                new Pair<>(col + 1, row + 1),
+                new Pair<>(col, row + 1)
         };
 
         result.add(squareVertices);
