@@ -59,7 +59,7 @@ public interface Gridlike<T> {
    * @param row The row index.
    * @return A list containing the elements of the n-th row.
    */
-  default List<T> getNthRow(int row) {
+  default ArrayList<T> getNthRow(int row) {
     int rowLength = getWidth();
     ArrayList<T> rowArray = new ArrayList<>();
 
@@ -75,7 +75,7 @@ public interface Gridlike<T> {
    * @param col The column index.
    * @return A list containing the elements of the n-th column.
    */
-  default List<T> getNthColumn(int col) {
+  default ArrayList<T> getNthColumn(int col) {
     int colLength = getHeight();
     ArrayList<T> colArray = new ArrayList<>();
 
@@ -102,5 +102,68 @@ public interface Gridlike<T> {
             .filter(pair -> isValidCoordinates(pair.first(), pair.second()))
             .map(pair -> getElement(pair.first(), pair.second()))
             .toList();
+  }
+
+  /**
+   * Get all groups of coordinates that form 1x1 squares in the matrix.
+   *
+   * @return A list of arrays, each containing four coordinate pairs that form a square.
+   */
+  @SuppressWarnings("unchecked")
+  default ArrayList<Pair<Integer, Integer>[]> getAllSquareCoordGroups() {
+    // Returns a list of Pair<Integer, Integer> arrays, each containing four coordinates that in the matrix forms a
+    // 1x1 square.
+    // Each Pair<Integer, Integer> array describes squares in clockwise order, starting with the top left corner
+    
+    int width = getWidth();
+    int height = getHeight();
+    
+    ArrayList<Pair<Integer, Integer>[]> result = new ArrayList<>();
+    for (int row = 0; row < height - 1; row++) {
+      for (int col = 0; col < width - 1; col++) {
+        Pair<Integer, Integer>[] squareVertices = new Pair[]{
+                new Pair<>(col, row),
+                new Pair<>(col + 1, row),
+                new Pair<>(col + 1, row + 1),
+                new Pair<>(col, row + 1)
+        };
+
+        result.add(squareVertices);
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Get all groups of coordinates that form triangles in the matrix.
+   *
+   * @return A list of arrays, each containing three coordinate pairs that form a triangle.
+   */
+  @SuppressWarnings("unchecked")
+  default ArrayList<Pair<Integer, Integer>[]> getAllTriangleCoordGroups() {
+        /*
+        Returns a list of Pair<Integer, Integer> arrays, each containing three elements that in the matrix forms a
+        triangle, laid out as follows:
+        __________
+        | /| /| /| ...
+        |/_|/_|/_|
+        | /| /| /| ...
+        |/_|/_|/_|
+            :
+            :
+         */
+
+    ArrayList<Pair<Integer, Integer>[]> result = new ArrayList<>();
+
+    ArrayList<Pair<Integer, Integer>[]> squareCoordGroups = getAllSquareCoordGroups();
+
+    for (Pair<Integer, Integer>[] square : squareCoordGroups) {
+      Pair<Integer, Integer>[] upperTriangleCoordGroup = new Pair[]{square[0], square[1], square[3]};
+      Pair<Integer, Integer>[] lowerTriangleCoordGroup = new Pair[]{square[1], square[2], square[3]};
+      result.add(upperTriangleCoordGroup);
+      result.add(lowerTriangleCoordGroup);
+    }
+
+    return result;
   }
 }
