@@ -1,5 +1,7 @@
 package com.github.raphaellith.maths;
 
+import java.util.List;
+
 /**
  * Utility class to calculate the gradient of a scalar field and the divergence of a vector field using finite
  * difference approximations.
@@ -60,18 +62,18 @@ public class DivGradCalculator {
    * @param i   The index to differentiate at.
    * @return The numerical derivative at index i.
    */
-  private static double numericallyDifferentiateSequence(Double[] seq, int i) {
+  private static double numericallyDifferentiateSequence(List<Double> seq, int i) {
     // On left boundary
     if (i == 0) {
-      return (-3 * seq[i] + 4 * seq[i + 1] - seq[i + 2]) / 2.0;
+      return (-3 * seq.get(i) + 4 * seq.get(i+1) - seq.get(i+2)) / 2.0;
     }
 
     // On right boundary
-    if (i == seq.length - 1) {
-      return (3 * seq[i] - 4 * seq[i - 1] + seq[i - 2]) / 2.0;
+    if (i == seq.size() - 1) {
+      return (3 * seq.get(i) - 4 * seq.get(i-1) + seq.get(i-2)) / 2.0;
     }
 
-    return (seq[i + 1] - seq[i - 1]) / 2.0;
+    return (seq.get(i+1) - seq.get(i-1)) / 2.0;
   }
 
   /**
@@ -83,7 +85,7 @@ public class DivGradCalculator {
    * @return The partial derivative with respect to x at (x, y).
    */
   private static double getPartialDerivativeWithRespectToX(ScalarField field, int x, int y) {
-    Double[] row = field.getNthRow(y);
+    List<Double> row = field.getNthRow(y);
     return numericallyDifferentiateSequence(row, x);
   }
 
@@ -96,7 +98,7 @@ public class DivGradCalculator {
    * @return The partial derivative with respect to y at (x, y).
    */
   private static double getPartialDerivativeWithRespectToY(ScalarField field, int x, int y) {
-    Double[] column = field.getNthColumn(x);
+    List<Double> column = field.getNthColumn(x);
     return numericallyDifferentiateSequence(column, y);
   }
 }
