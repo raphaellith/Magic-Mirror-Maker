@@ -37,11 +37,15 @@ public class PoissonSolver {
   public static ScalarField solvePoisson(ScalarField f, double overcorrectionFactor,
                                          PoissonBoundaryConditions boundaryConditions, PoissonMethod method,
                                          double stabilisationThreshold, int maxUpdates) {
-    ScalarField phi = new ScalarField(f.width, f.height);  // Initialised to zeroes
+    int width = f.getWidth();
+    int height = f.getHeight();
+    ScalarField phi = new ScalarField(width, height);  // Initialised to zeroes
 
     // Check whether this is trivial
     // Solving is trivial when the matrix is small enough
-    int minSideLen = Math.min(phi.width, phi.height);
+    int phiWidth = phi.getWidth();
+    int phiHeight = phi.getHeight();
+    int minSideLen = Math.min(phiWidth, phiHeight);
     switch (boundaryConditions) {
       case DIRICHLET -> {
         if (minSideLen <= 2) {
@@ -87,10 +91,12 @@ public class PoissonSolver {
       return field.getNeighboursOfElementAt(x, y);
     }
 
+    int width = field.getWidth();
+    int height = field.getHeight();
     int xLeft = x == 0 ? 1 : x - 1;
-    int xRight = x == field.width - 1 ? x - 1 : x + 1;
+    int xRight = x == width - 1 ? x - 1 : x + 1;
     int yAbove = y == 0 ? 1 : y - 1;
-    int yBelow = y == field.height - 1 ? y - 1 : y + 1;
+    int yBelow = y == height - 1 ? y - 1 : y + 1;
 
     return Arrays.asList(
             field.getElement(xRight, y),
@@ -110,19 +116,21 @@ public class PoissonSolver {
   private static HashMap<String, Integer> getXYRangeForUpdate(ScalarField phi, PoissonBoundaryConditions boundaryConditions) {
     HashMap<String, Integer> ranges = new HashMap<>();
 
+    int width = phi.getWidth();
+    int height = phi.getHeight();
     // xMin and yMin are inclusive
     // xMax and yMax are exclusive
 
     if (boundaryConditions == PoissonBoundaryConditions.DIRICHLET) {
       ranges.put("xMin", 1);
-      ranges.put("xMax", phi.width - 1);
+      ranges.put("xMax", width - 1);
       ranges.put("yMin", 1);
-      ranges.put("yMax", phi.height - 1);
+      ranges.put("yMax", height - 1);
     } else {  // NEUMANN
       ranges.put("xMin", 0);
-      ranges.put("xMax", phi.width);
+      ranges.put("xMax", width);
       ranges.put("yMin", 0);
-      ranges.put("yMax", phi.height);
+      ranges.put("yMax", height);
     }
 
     return ranges;

@@ -21,10 +21,12 @@ public class DivGradCalculator {
    * @return The gradient vector field.
    */
   public static VectorField getGradient(ScalarField field) {
-    VectorField gradient = new VectorField(field.width, field.height);
+    int width = field.getWidth();
+    int height = field.getHeight();
+    VectorField gradient = new VectorField(width, height);
 
-    for (int y = 0; y < field.height; y++) {
-      for (int x = 0; x < field.width; x++) {
+    for (int y = 0; y < height; y++) {
+      for (int x = 0; x < width; x++) {
         gradient.setElement(x, y, new Vector2D(
                 getPartialDerivativeWithRespectToX(field, x, y),
                 getPartialDerivativeWithRespectToY(field, x, y)
@@ -45,10 +47,12 @@ public class DivGradCalculator {
     ScalarField xComponents = new ScalarField(field.map(Vector2D::getX));
     ScalarField yComponents = new ScalarField(field.map(Vector2D::getY));
 
-    ScalarField divergence = new ScalarField(field.width, field.height);
+    int width = field.getWidth();
+    int height = field.getHeight();
+    ScalarField divergence = new ScalarField(width, height);
 
-    for (int y = 0; y < field.height; y++) {
-      for (int x = 0; x < field.width; x++) {
+    for (int y = 0; y < height; y++) {
+      for (int x = 0; x < width; x++) {
         double divAtXY = getPartialDerivativeWithRespectToX(xComponents, x, y) +
                 getPartialDerivativeWithRespectToY(yComponents, x, y);
 
