@@ -16,14 +16,14 @@ public class ObjectFileBuilder {
   }
 
   /**
-   * Add a new line to the file content.
+   * Adds a new line to the file content.
    */
   public void addNewLine() {
     fileContentBuilder.append('\n');
   }
 
   /**
-   * Add multiple new lines to the file content.
+   * Adds multiple new lines to the file content.
    *
    * @param numOfNewLines The number of new lines to add.
    */
@@ -32,7 +32,7 @@ public class ObjectFileBuilder {
   }
 
   /**
-   * Add a comment line to the file content.
+   * Adds a comment line to the file content.
    *
    * @param comment The comment text.
    */
@@ -43,7 +43,7 @@ public class ObjectFileBuilder {
   }
 
   /**
-   * Add a vertex to the object file.
+   * Adds a vertex to the object file.
    *
    * @param x The x-coordinate of the vertex.
    * @param y The y-coordinate of the vertex.
@@ -62,7 +62,7 @@ public class ObjectFileBuilder {
   }
 
   /**
-   * Add a face to the object file.
+   * Adds a face to the object file.
    *
    * @param vertexIndices An array of vertex indices that make up the face.
    */
@@ -76,7 +76,7 @@ public class ObjectFileBuilder {
   }
 
   /**
-   * Export the built object file content to a .obj file.
+   * Exports the built object file content to a .obj file.
    *
    * @param fileName The name of the output .obj file.
    */

@@ -11,9 +11,7 @@ import java.util.Arrays;
 import java.util.stream.DoubleStream;
 
 /**
- * A class representing a scalar field as a matrix of Double values.
- * Provides methods for various operations such as addition, subtraction,
- * scaling, and exporting to CSV format.
+ * Represents a discrete scalar field.
  */
 public class ScalarField extends DiscreteField<Double> implements ExportableToCSV {
   public ScalarField(int width, int height) {
@@ -48,10 +46,10 @@ public class ScalarField extends DiscreteField<Double> implements ExportableToCS
   }
 
   public ScalarField(String csvFileName) throws Exception {
-    this(getMatrixOfDoublesFromCSVFile(csvFileName));
+    this(getDiscreteFieldOfDoublesFromCSVFile(csvFileName));
   }
 
-  private static DiscreteField<Double> getMatrixOfDoublesFromCSVFile(String csvFileName) throws Exception {
+  private static DiscreteField<Double> getDiscreteFieldOfDoublesFromCSVFile(String csvFileName) throws Exception {
     BufferedReader reader = new BufferedReader(new FileReader(csvFileName));
 
     // Create first tempMatrix (not of class Matrix) that is resizable; read elements from CSV file

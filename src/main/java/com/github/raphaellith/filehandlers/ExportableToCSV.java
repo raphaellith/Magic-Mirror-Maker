@@ -7,14 +7,14 @@ import java.io.*;
  */
 public interface ExportableToCSV {
   /**
-   * Convert the object to a CSV string representation.
+   * Converts the object to a CSV string representation.
    *
    * @return A string in CSV format.
    */
   String toCSVString();
 
   /**
-   * Export the object to a CSV file.
+   * Exports the object to a CSV file.
    *
    * @param fileName The name of the file to export to.
    */

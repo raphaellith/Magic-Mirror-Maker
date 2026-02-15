@@ -94,7 +94,7 @@ public class DiscreteField<T> implements Gridlike<T> {
    * @throws Exception If the matrices do not have the same shape.
    */
   public <T2, R> DiscreteField<R> zipWith(DiscreteField<T2> otherDiscreteField, BiFunction<T, T2, R> func) throws Exception {
-    if (!hasSameShapeAs(otherDiscreteField)) {
+    if (!hasSameDimensionsAs(otherDiscreteField)) {
       throw new Exception("Cannot perform zip operation on matrices of different sizes");
     }
 

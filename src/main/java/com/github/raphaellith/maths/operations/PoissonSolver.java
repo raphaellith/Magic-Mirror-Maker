@@ -1,4 +1,6 @@
-package com.github.raphaellith.maths;
+package com.github.raphaellith.maths.operations;
+
+import com.github.raphaellith.maths.ScalarField;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -6,14 +8,13 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A solver for the Poisson equation using iterative methods.
+ * An iterative Poisson equation solver.
+ *
+ * References:
+ * <a href="https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/6%3A_Finite_Difference_Approximation">Finite difference approximation</a>
+ * <a href="https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/7%3A_Iterative_Methods">Iterative methods</a>
  */
 public class PoissonSolver {
-  /*
-  REFERENCES:
-  https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/6%3A_Finite_Difference_Approximation
-  https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/7%3A_Iterative_Methods
-  */
   private static double maxDiff = -1;
   private static int solutionID = 0;
 
@@ -23,7 +24,7 @@ public class PoissonSolver {
   }
 
   /**
-   * Solve the Poisson equation ∇²φ = f for the scalar field φ using iterative methods.
+   * Solves the Poisson equation ∇²φ = f for the scalar field φ using iterative methods.
    *
    * @param f                      The source term scalar field.
    * @param overcorrectionFactor   The overcorrection factor for the iterative update (use -1 for no overcorrection).
@@ -73,7 +74,7 @@ public class PoissonSolver {
   }
 
   /**
-   * Get the neighbouring elements of a scalar field element at (x, y), considering boundary conditions.
+   * Returns the neighbouring elements of a scalar field element at (x, y), considering boundary conditions.
    *
    * @param field            The scalar field.
    * @param x                The x-coordinate of the element.
@@ -100,7 +101,7 @@ public class PoissonSolver {
   }
 
   /**
-   * Get the ranges of x and y indices to update based on boundary conditions.
+   * Returns the ranges of x and y indices to update based on boundary conditions.
    *
    * @param phi                The scalar field being updated.
    * @param boundaryConditions The boundary conditions to apply.
@@ -128,7 +129,7 @@ public class PoissonSolver {
   }
 
   /**
-   * Calculate the updated value at a specific position in the scalar field.
+   * Returns the updated value at a specific position in the scalar field.
    *
    * @param x                    The x-coordinate of the element.
    * @param y                    The y-coordinate of the element.
@@ -153,7 +154,7 @@ public class PoissonSolver {
   }
 
   /**
-   * Update the scalar field φ based on the source term f and boundary conditions.
+   * Updates the scalar field φ based on the source term f and boundary conditions.
    *
    * @param phi                    The current scalar field.
    * @param f                      The source term scalar field.

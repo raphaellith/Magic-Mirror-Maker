@@ -1,19 +1,22 @@
-package com.github.raphaellith.maths;
+package com.github.raphaellith.maths.operations;
+
+import com.github.raphaellith.maths.Vector2D;
 
 import java.util.ArrayList;
 
 /**
- * Utility class to calculate the area of a polygon given its vertices.
+ * A utility class to calculate the area of a polygon given its vertices.
  */
 public class AreaCalculator {
   /**
-   * Calculate the area of a polygon using the shoelace formula.
+   * Calculates the area of a polygon using the shoelace formula.
+   * <p>
+   * Reference: <a href="https://en.wikipedia.org/wiki/Shoelace_formula">Wikipedia</a>.
    *
-   * @param vertices An ArrayList of Vector2D objects representing the vertices of the polygon in clockwise or anticlockwise order.
-   * @return The area of the polygon.
+   * @param  vertices A list of vectors representing the vertices of the polygon in clockwise or anticlockwise order.
+   * @return          The area of the polygon.
    */
   public static double getPolygonArea(ArrayList<Vector2D> vertices) {
-    // Shoelace formula
     int numOfVertices = vertices.size();
 
     double area = 0;

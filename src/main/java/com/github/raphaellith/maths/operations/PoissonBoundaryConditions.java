@@ -1,4 +1,4 @@
-package com.github.raphaellith.maths;
+package com.github.raphaellith.maths.operations;
 
 /**
  * Enumeration for Poisson boundary conditions.

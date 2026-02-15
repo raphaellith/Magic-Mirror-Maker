@@ -1,17 +1,21 @@
-package com.github.raphaellith.maths;
+package com.github.raphaellith.maths.operations;
+
+import com.github.raphaellith.maths.ScalarField;
+import com.github.raphaellith.maths.Vector2D;
+import com.github.raphaellith.maths.VectorField;
 
 import java.util.List;
 
 /**
- * Utility class to calculate the gradient of a scalar field and the divergence of a vector field using finite
- * difference approximations.
+ * A utility class that calculates the gradient of a scalar field and the divergence of a vector field.
+ * Partial derivatives are computed using finite difference approximations.
  */
 public class DivGradCalculator {
   // REFERENCE:
   // https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)/I%3A_Numerical_Methods/6%3A_Finite_Difference_Approximation
 
   /**
-   * Calculate the gradient of a scalar field.
+   * Returns the gradient of a scalar field.
    *
    * @param field The scalar field to calculate the gradient of.
    * @return The gradient vector field.
@@ -32,7 +36,7 @@ public class DivGradCalculator {
   }
 
   /**
-   * Calculate the divergence of a vector field.
+   * Returns the divergence of a vector field.
    *
    * @param field The vector field to calculate the divergence of.
    * @return The divergence scalar field.
@@ -77,7 +81,7 @@ public class DivGradCalculator {
   }
 
   /**
-   * Get the partial derivative of a scalar field with respect to x at (x, y).
+   * Returns the partial derivative of a scalar field with respect to x at (x, y).
    *
    * @param field The scalar field.
    * @param x     The x coordinate.
@@ -90,7 +94,7 @@ public class DivGradCalculator {
   }
 
   /**
-   * Get the partial derivative of a scalar field with respect to y at (x, y).
+   * Returns the partial derivative of a scalar field with respect to y at (x, y).
    *
    * @param field The scalar field.
    * @param x     The x coordinate.

@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * An interface representing a rectangular grid-like homogenous data structure,
- * where each grid element holds a data value of type T.
+ * An interface for rectangular grid-like homogenous data structures.
+ * Each grid element holds a data value of the same type T.
  *
  * @param <T> the data type of grid elements.
  */
@@ -15,7 +15,7 @@ public interface Gridlike<T> {
   int getHeight();
 
   /**
-   * Get the element at the specified coordinates.
+   * Returns the element at the specified coordinates.
    *
    * @param row The row coordinate.
    * @param col The column coordinate.
@@ -24,7 +24,7 @@ public interface Gridlike<T> {
   T getElement(int row, int col);
 
   /**
-   * Set the element at the specified coordinates.
+   * Sets the element at the specified coordinates.
    *
    * @param row The row coordinate.
    * @param col The column coordinate.
@@ -33,7 +33,7 @@ public interface Gridlike<T> {
   void setElement(int row, int col, T val);
 
   /**
-   * Check if the given indices form valid coordinates (i.e. not out of bounds) in the grid.
+   * Checks if the given indices form valid coordinates which are not out of bounds in this grid.
    *
    * @param row The row coordinate.
    * @param col The column coordinate.
@@ -44,17 +44,18 @@ public interface Gridlike<T> {
   }
 
   /**
-   * Check if this grid-like structure has the same shape as another grid-like structure (i.e. same width and height).
+   * Checks if this grid-like structure has the same dimensions as another grid-like structure.
+   * This requires both structures to have the same width and height.
    *
    *  @param otherGridlike The other grid-like structure to compare with.
    * @return True if both grid-like structures have the same width and height, false otherwise.
    */
-  default <T2> boolean hasSameShapeAs(Gridlike<T2> otherGridlike) {
+  default <T2> boolean hasSameDimensionsAs(Gridlike<T2> otherGridlike) {
     return getWidth() == otherGridlike.getWidth() && getHeight() == otherGridlike.getHeight();
   }
 
   /**
-   * Get the elements of the n-th row as a list.
+   * Returns the elements of the n-th row as a list.
    *
    * @param row The row index.
    * @return A list containing the elements of the n-th row.
@@ -70,7 +71,7 @@ public interface Gridlike<T> {
   }
 
   /**
-   * Get the elements of the n-th column as a list.
+   * Returns the elements of the n-th column as a list.
    *
    * @param col The column index.
    * @return A list containing the elements of the n-th column.
@@ -86,7 +87,7 @@ public interface Gridlike<T> {
   }
 
   /**
-   * Get the neighbors of the element at the specified coordinates (above, below, left, right).
+   * Returns the upward, downward, leftward and rightward neighbors of the element at the specified coordinates.
    *
    * @param row The row coordinate.
    * @param col The column coordinate.
@@ -105,7 +106,7 @@ public interface Gridlike<T> {
   }
 
   /**
-   * Get all groups of coordinates that form 1x1 squares in the matrix.
+   * Returns all groups of coordinates that form 1x1 squares in the matrix.
    *
    * @return A list of arrays, each containing four coordinate pairs that form a square.
    */
@@ -135,7 +136,7 @@ public interface Gridlike<T> {
   }
 
   /**
-   * Get all groups of coordinates that form triangles in the matrix.
+   * Returns all groups of coordinates that form triangles in the matrix.
    *
    * @return A list of arrays, each containing three coordinate pairs that form a triangle.
    */

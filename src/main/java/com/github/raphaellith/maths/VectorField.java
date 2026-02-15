@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * Class representing a field of 2D vectors.
+ * Represents a discrete field of 2D vectors.
  */
 public class VectorField extends DiscreteField<Vector2D> implements ExportableToCSV {
   public VectorField(int width, int height) {

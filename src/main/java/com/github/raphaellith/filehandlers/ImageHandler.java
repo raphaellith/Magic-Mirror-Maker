@@ -11,7 +11,7 @@ import java.io.IOException;
  */
 public class ImageHandler {
   /**
-   * Load an image from the specified file path.
+   * Loads an image from the specified file path.
    *
    * @param filePath The path to the image file.
    * @return A BufferedImage object representing the loaded image.
@@ -22,7 +22,7 @@ public class ImageHandler {
   }
 
   /**
-   * Crop a section from the input image.
+   * Crops a section from the input image.
    *
    * @param in         The input BufferedImage to be cropped.
    * @param cropLeft   The x-coordinate of the top-left corner of the crop area.
@@ -36,7 +36,7 @@ public class ImageHandler {
   }
 
   /**
-   * Save a BufferedImage to the specified file path.
+   * Saves a BufferedImage to the specified file path.
    *
    * @param image    The BufferedImage to be saved.
    * @param filePath The path where the image will be saved.
@@ -49,7 +49,7 @@ public class ImageHandler {
   }
 
   /**
-   * Convert a BufferedImage to greyscale.
+   * Converts a BufferedImage to greyscale.
    *
    * @param image The input BufferedImage to be converted.
    * @return A BufferedImage representing the greyscale version of the input image.
@@ -69,7 +69,7 @@ public class ImageHandler {
   }
 
   /**
-   * Convert an RGB integer value to a greyscale value.
+   * Converts an RGB integer value to a greyscale value.
    *
    * @param rgb The RGB integer value.
    * @return The greyscale value.
@@ -83,7 +83,7 @@ public class ImageHandler {
   }
 
   /**
-   * Scale a BufferedImage by a given factor.
+   * Scales a BufferedImage by a given factor.
    *
    * @param image The input BufferedImage to be scaled.
    * @param scale The scaling factor.
@@ -94,7 +94,7 @@ public class ImageHandler {
   }
 
   /**
-   * Resize a BufferedImage to the specified width and height.
+   * Resizes a BufferedImage to the specified width and height.
    *
    * @param image        The input BufferedImage to be resized.
    * @param targetWidth  The target width.

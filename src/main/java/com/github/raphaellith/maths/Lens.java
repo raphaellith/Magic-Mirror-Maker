@@ -1,10 +1,15 @@
 package com.github.raphaellith.maths;
 
-import com.github.raphaellith.utils.DoubleUtil;
+import com.github.raphaellith.maths.operations.AreaCalculator;
+import com.github.raphaellith.maths.operations.DoubleUtil;
 import com.github.raphaellith.filehandlers.ObjectFileBuilder;
 
 import java.util.*;
 
+/**
+ * Represents the mesh of a 2D lens as a 2D vector field.
+ * Each vector denotes the coordinates of a lens cell's vertex.
+ */
 public class Lens extends VectorField {
   public Lens(int horizontalNumOfCells, int verticalNumOfCells) {
     // Width = horizontalNumOfCells + 1
@@ -34,7 +39,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Calculates the area of each lens cell and returns it as a scalar field.
+   * Returns the area of each lens cell and returns it as a scalar field.
    *
    * @return A ScalarField representing the area of each lens cell.
    */
@@ -63,7 +68,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Calculates the total area of the lens.
+   * Returns the total area of the lens.
    *
    * @return The total area of the lens.
    */
@@ -72,7 +77,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Computes the loss of the lens based on the target brightnesses.
+   * Returns the loss of the lens based on the target brightnesses.
    *
    * @param brightnesses A ScalarField representing the target brightnesses.
    * @return A ScalarField representing the loss of the lens.
@@ -188,7 +193,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Calculates the minimum time required for the area enclosed by three moving points to reduce to zero.
+   * Returns the minimum time required for the area enclosed by three moving points to reduce to zero.
    *
    * @param p1 The first point.
    * @param p2 The second point.
@@ -208,7 +213,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Calculates the minimum time required for the area enclosed by two moving points and the origin to reduce to zero.
+   * Returns the minimum time required for the area enclosed by two moving points and the origin to reduce to zero.
    *
    * @param p1 The first point.
    * @param p2 The second point.
@@ -270,7 +275,7 @@ public class Lens extends VectorField {
   }
 
   /**
-   * Calculates the surface normals of the lens.
+   * Returns the surface normals of the lens.
    *
    * @param refractiveIndexOfAir  The refractive index of air.
    * @param refractiveIndexOfLens The refractive index of the lens.

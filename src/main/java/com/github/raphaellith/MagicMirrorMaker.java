@@ -2,6 +2,10 @@ package com.github.raphaellith;
 
 import com.github.raphaellith.filehandlers.ImageHandler;
 import com.github.raphaellith.maths.*;
+import com.github.raphaellith.maths.operations.DivGradCalculator;
+import com.github.raphaellith.maths.operations.PoissonBoundaryConditions;
+import com.github.raphaellith.maths.operations.PoissonMethod;
+import com.github.raphaellith.maths.operations.PoissonSolver;
 
 import java.awt.image.BufferedImage;
 
