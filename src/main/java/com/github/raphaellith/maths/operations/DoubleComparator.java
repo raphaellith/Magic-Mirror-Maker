@@ -3,7 +3,7 @@ package com.github.raphaellith.maths.operations;
 /**
  * Utility class for double precision operations.
  */
-public class DoubleUtil {
+public class DoubleComparator {
   // Epsilon value for floating-point comparisons
   public static final double epsilon = 1e-10;
 

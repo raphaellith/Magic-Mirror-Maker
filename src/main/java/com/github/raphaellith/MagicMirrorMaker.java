@@ -2,10 +2,7 @@ package com.github.raphaellith;
 
 import com.github.raphaellith.filehandlers.ImageHandler;
 import com.github.raphaellith.maths.*;
-import com.github.raphaellith.maths.operations.DivGradCalculator;
-import com.github.raphaellith.maths.operations.PoissonBoundaryConditions;
-import com.github.raphaellith.maths.operations.PoissonMethod;
-import com.github.raphaellith.maths.operations.PoissonSolver;
+import com.github.raphaellith.maths.operations.*;
 
 import java.awt.image.BufferedImage;
 
@@ -87,7 +84,7 @@ public class MagicMirrorMaker {
       );
       phi.exportToCSV(createCSVFileName("poissonSolution", i));
 
-      VectorField velField = DivGradCalculator.getGradient(phi);  // = gradient(phi)
+      VectorField velField = GradientCalculator.getGradient(phi);  // = gradient(phi)
 
       velField.exportToCSV(createCSVFileName("velField", i));
 
@@ -112,7 +109,7 @@ public class MagicMirrorMaker {
 
       VectorField surfaceNormals = lens.getSurfaceNormals(refractiveIndexOfAir, refractiveIndexOfLens, screenDistance);
 
-      ScalarField divOfSurfaceNormals = DivGradCalculator.getDivergence(surfaceNormals);
+      ScalarField divOfSurfaceNormals = DivergenceCalculator.getDivergence(surfaceNormals);
 
       heightmap = PoissonSolver.solvePoisson(
               divOfSurfaceNormals,

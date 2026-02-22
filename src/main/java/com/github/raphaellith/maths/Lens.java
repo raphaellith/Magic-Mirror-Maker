@@ -1,7 +1,7 @@
 package com.github.raphaellith.maths;
 
 import com.github.raphaellith.maths.operations.AreaCalculator;
-import com.github.raphaellith.maths.operations.DoubleUtil;
+import com.github.raphaellith.maths.operations.DoubleComparator;
 import com.github.raphaellith.filehandlers.ObjectFileBuilder;
 
 import java.util.*;
@@ -137,7 +137,7 @@ public class Lens extends VectorField {
       Vector2D v2 = negativeVelField.getElement(x2, y2);
 
       double t = minTimeToReduceAreaEnclosedByMovingPointsToZero(p0, p1, p2, v0, v1, v2).orElse(0);
-      if (DoubleUtil.isNonzero(t)) {
+      if (DoubleComparator.isNonzero(t)) {
         minT = Math.min(minT, t);
       }
     }
@@ -234,9 +234,9 @@ public class Lens extends VectorField {
     double b = p1.getX() + v2.getY() + p2.getY() * v1.getX() - p2.getX() * v1.getY() - p1.getY() * v2.getX();
     double c = p1.getX() * p2.getY() - p2.getX() * p1.getY();
 
-    if (DoubleUtil.isZero(a)) {  // Linear equation
+    if (DoubleComparator.isZero(a)) {  // Linear equation
       double solution = -c / b;
-      if (solution < 0 || DoubleUtil.isZero(solution)) {
+      if (solution < 0 || DoubleComparator.isZero(solution)) {
         return OptionalDouble.empty();
       } else {
         return OptionalDouble.of(solution);
@@ -256,8 +256,8 @@ public class Lens extends VectorField {
     double root1 = (-b + Math.sqrt(discriminant)) / (2 * a);
     double root2 = (-b - Math.sqrt(discriminant)) / (2 * a);
 
-    boolean root1Invalid = (root1 < 0) || DoubleUtil.isZero(root1);
-    boolean root2Invalid = (root2 < 0) || DoubleUtil.isZero(root2);
+    boolean root1Invalid = (root1 < 0) || DoubleComparator.isZero(root1);
+    boolean root2Invalid = (root2 < 0) || DoubleComparator.isZero(root2);
 
     if (root1Invalid && root2Invalid) {
       return OptionalDouble.empty();
